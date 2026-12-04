@@ -72,13 +72,13 @@ export default function Accueil() {
             <h2 style={{ marginBottom: 24 }}>Actualités</h2>
             <div className="cards">
               {NEWS.slice(0, 3).map((n) => (
-                <a key={n.t} className="nrow" href="#actualites">
+                <a key={n.t} className="nrow" href={n.id ? '#actualite-' + n.id : '#actualites'}>
                   <div className="cv" style={{ background: n.g }} />
                   <div><span className="meta" style={{ fontSize: 13, color: 'var(--mu)' }}>{n.c} · {n.d}</span><h3>{n.t}</h3></div>
                 </a>
               ))}
             </div>
-            <p className="sample" style={{ margin: '14px 0 0' }}>Articles d'exemple, à remplacer.</p>
+            <p className="sample" style={{ margin: '14px 0 0' }}>Hormis l'entretien, articles d'exemple à remplacer.</p>
           </div>
         </div>
       </section>

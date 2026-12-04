@@ -16,13 +16,20 @@ export default function Actualites() {
           <div className="tools">
             {CATS.map((c) => <button key={c} className="chip" aria-pressed={c === cat} onClick={() => setCat(c)}>{c}</button>)}
           </div>
-          <p className="sample" style={{ margin: '0 0 24px' }}>Articles d'exemple, à remplacer par les publications de l'Académie.</p>
+          <p className="sample" style={{ margin: '0 0 24px' }}>Hormis l'entretien publié par Mali Tribune, les articles sont des exemples, à remplacer par les publications de l'Académie.</p>
           <div className="cards c3">
             {NEWS.filter((n) => cat === 'Tout' || n.c === cat).map((n) => (
-              <article key={n.t} className="card nw">
-                <div className="cv" style={{ background: n.g }} />
-                <div className="tx"><span className="meta">{n.c} · {n.d}</span><h3>{n.t}</h3><p>{n.p}</p></div>
-              </article>
+              n.id ? (
+                <a key={n.t} className="card nw" href={'#actualite-' + n.id}>
+                  <div className="cv" style={{ background: n.g }} />
+                  <div className="tx"><span className="meta">{n.c} · {n.d}</span><h3>{n.t}</h3><p>{n.p}</p><span className="more">Lire l'entretien →</span></div>
+                </a>
+              ) : (
+                <article key={n.t} className="card nw">
+                  <div className="cv" style={{ background: n.g }} />
+                  <div className="tx"><span className="meta">{n.c} · {n.d}</span><h3>{n.t}</h3><p>{n.p}</p></div>
+                </article>
+              )
             ))}
           </div>
         </div>

@@ -9,7 +9,8 @@ import Missions from './pages/Missions'
 import Ressources from './pages/Ressources'
 import Actualites from './pages/Actualites'
 import Contact from './pages/Contact'
-import { LANGUES, NAV } from './data'
+import Article from './pages/Article'
+import { LANGUES, NAV, NEWS } from './data'
 
 const PAGES = { accueil: Accueil, academie: Academie, langues: Langues, missions: Missions, ressources: Ressources, actualites: Actualites, contact: Contact }
 const SITE = 'AMALAN – Académie Malienne des Langues'
@@ -20,6 +21,10 @@ function parse(hash) {
   if (h.startsWith('langue-')) {
     const id = h.slice(7)
     return LANGUES.some((l) => l.id === id) ? { page: 'langue', id } : { page: 'langues' }
+  }
+  if (h.startsWith('actualite-')) {
+    const id = h.slice(10)
+    return NEWS.some((n) => n.id === id) ? { page: 'article', id } : { page: 'actualites' }
   }
   if (h === 'clavier') return { page: 'ressources', anchor: 'clavier' }
   return { page: PAGES[h] ? h : 'accueil' }
@@ -53,11 +58,12 @@ export default function App() {
   }, [siteLang])
 
   // Titre de l'onglet et défilement à chaque navigation
-  const navKey = route.page === 'langue' ? 'langues' : route.page
+  const navKey = route.page === 'langue' ? 'langues' : route.page === 'article' ? 'actualites' : route.page
   useLayoutEffect(() => {
-    const lang = route.id && LANGUES.find((l) => l.id === route.id)
+    const lang = route.page === 'langue' && LANGUES.find((l) => l.id === route.id)
+    const art = route.page === 'article' && NEWS.find((n) => n.id === route.id)
     const label = NAV.find(([id]) => id === navKey)?.[1]
-    document.title = lang ? `${lang.nat} · ${SITE}` : navKey !== 'accueil' ? `${label} · ${SITE}` : SITE
+    document.title = lang ? `${lang.nat} · ${SITE}` : art ? `${art.t} · ${SITE}` : navKey !== 'accueil' ? `${label} · ${SITE}` : SITE
     if (route.anchor) document.getElementById(route.anchor)?.scrollIntoView()
     else scrollTo(0, 0)
   }, [route, navKey])
@@ -72,6 +78,7 @@ export default function App() {
         <section className="page on" key={key}>
           {route.page === 'langue'
             ? <Langue id={route.id} onWrite={setKbLang} />
+            : route.page === 'article' ? <Article id={route.id} />
             : <Page kbLang={kbLang} setKbLang={setKbLang} siteLang={siteLang} />}
         </section>
       </main>
