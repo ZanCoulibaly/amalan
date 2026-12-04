@@ -39,6 +39,7 @@ const ENTRETIEN_DEMBELE = {
   p: "Dans un entretien accordé à Mali Tribune, Adama Dembélé présente le rôle de l'Académie : recherche, traduction, politique linguistique et lexiques spécialisés dans les 13 langues nationales.",
   g: `center 18%/cover url(${adama})`,
   img: adama,
+  invite: 'Adama Dembélé',
   alt: "Adama Dembélé, de l'Académie Malienne des Langues, à son bureau",
   auteur: 'Propos recueillis par Aminata Agaly Yattara',
   source: { nom: 'Mali Tribune, repris par Maliweb', url: 'https://www.maliweb.net/art-culture/adama-dembele-academie-malienne-des-langues-amalan-il-y-a-13-langues-nationales-au-mali-2973219.html' },
@@ -62,15 +63,19 @@ const ENTRETIEN_DEMBELE = {
 }
 
 /* Articles d'exemple, à remplacer par les publications de l'Académie. */
-export const NEWS = [
+const ARTICLES = [
   ENTRETIEN_DEMBELE,
-  { c: 'Événement', d: '21 février', t: 'Journée internationale de la langue maternelle', p: 'Lectures publiques, contes et ateliers d\'écriture dans les treize langues nationales.', g: img(expoLivres) },
+  { c: 'Événement', d: '21 février', t: 'Journée internationale de la langue maternelle', p: 'Lectures publiques, contes et ateliers d\'écriture dans les treize langues nationales.', g: img(expoLivres), img: expoLivres, alt: 'Exposition de livres en langues nationales' },
   { c: 'Atelier', d: 'Novembre', t: 'Terminologie du numérique', p: 'Des linguistes de chaque langue proposent des termes communs pour l\'informatique et le téléphone.', g: HATCH },
   { c: 'Publication', d: 'Octobre', t: 'Collection de lexiques bilingues', p: 'Des lexiques langue nationale – français pour l\'école et l\'administration.', g: HATCH },
-  { c: 'Formation', d: 'Septembre', t: 'Former les enseignants des classes bilingues', p: 'Une session sur la lecture et l\'écriture en langues nationales.', g: img(enseignant) },
+  { c: 'Formation', d: 'Septembre', t: 'Former les enseignants des classes bilingues', p: 'Une session sur la lecture et l\'écriture en langues nationales.', g: img(enseignant), img: enseignant, alt: 'Un enseignant donne un cours de bambara' },
   { c: 'Événement', d: '13 septembre', t: 'Anniversaire de l\'Académie', p: 'Une journée portes ouvertes pour présenter les travaux des commissions linguistiques.', g: HATCH },
   { c: 'Publication', d: 'Juillet', t: 'Guide d\'orthographe des langues nationales', p: 'Un guide pratique des règles d\'écriture pour le grand public.', g: HATCH },
 ]
+
+/* Adresse de page de chaque article : id fourni, sinon tirée du titre */
+const slug = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+export const NEWS = ARTICLES.map((n) => ({ ...n, id: n.id || slug(n.t) }))
 
 export const NAV = [
   ['accueil', 'Accueil'],

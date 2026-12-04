@@ -72,7 +72,7 @@ export default function Accueil() {
             <h2 style={{ marginBottom: 24 }}>Actualités</h2>
             <div className="cards">
               {NEWS.slice(0, 3).map((n) => (
-                <a key={n.t} className="nrow" href={n.id ? '#actualite-' + n.id : '#actualites'}>
+                <a key={n.t} className="nrow" href={'#actualite-' + n.id}>
                   <div className="cv" style={{ background: n.g }} />
                   <div><span className="meta" style={{ fontSize: 13, color: 'var(--mu)' }}>{n.c} · {n.d}</span><h3>{n.t}</h3></div>
                 </a>
