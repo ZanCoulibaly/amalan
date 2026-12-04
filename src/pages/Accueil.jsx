@@ -1,10 +1,12 @@
 import { LANGUES, MISSIONS, NEWS, TILE, num } from '../data'
 import Icon from '../components/Icon'
+import HeroScene from '../components/HeroScene'
 
 export default function Accueil() {
   return (
     <>
       <div className="hero-bg">
+        <HeroScene />
         <div className="wrap">
           <span className="kick">Établissement public scientifique, technologique et culturel</span>
           <div className="hero-row">
