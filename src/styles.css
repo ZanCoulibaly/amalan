@@ -250,3 +250,10 @@ a.card.nw{color:inherit;text-decoration:none}
 @media(max-width:760px){.art-grid{grid-template-columns:1fr}.art-fig img{margin:0;max-width:300px}}
 .art-grid.solo{grid-template-columns:minmax(0,1fr)}.art-grid.solo>div{max-width:780px}
 .nw .more{margin-top:auto;padding-top:8px}
+
+/* Pastilles de la page Langues */
+.lc .sw{background:linear-gradient(160deg,#061a0d,#0f3a1d);color:#fff}
+
+/* Textes justifiés (avec césure pour éviter les grands blancs) */
+main p,footer .ft p,.mrow li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+main p.sample,main p.empty,main p.art-src,main p.art-by,main p.art-sign,main #fmsg,.lpanel p{text-align:start}

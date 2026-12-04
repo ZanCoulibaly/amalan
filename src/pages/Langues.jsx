@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import PageHead from '../components/PageHead'
-import { BG, FG, LANGUES, letters, num } from '../data'
+import { LANGUES, letters, num } from '../data'
 import img from '../assets/illus/enfants-livre-dogon.jpg'
 
 const FAMS = ['Toutes', ...new Set(LANGUES.map((l) => l.fam))]
@@ -30,7 +30,7 @@ export default function Langues() {
             {list.map(({ l, i }) => (
               <a key={l.id} className="card lc" href={'#langue-' + l.id} lang={l.id}>
                 <div className="top">
-                  <span className="sw" style={{ background: BG[i % 3], color: FG[i % 3] }}>{num(i)}</span>
+                  <span className="sw">{num(i)}</span>
                   <span className="fam">{l.fam}</span>
                 </div>
                 <h3>{l.nat}</h3>
