@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import logo from '../assets/logo.png'
 import { LANGUES, NAV } from '../data'
+import ThemeToggle from './ThemeToggle'
 
 const OPTIONS = [{ id: 'fr', nat: 'Français', fr: 'langue de travail' }, ...LANGUES]
 
@@ -54,6 +55,7 @@ export default function Header({ current, siteLang, onLang }) {
               ))}
             </div>
           </div>
+          <ThemeToggle />
           <button className="burger" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>☰</button>
         </div>
       </header>

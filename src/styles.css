@@ -257,3 +257,10 @@ a.card.nw{color:inherit;text-decoration:none}
 /* Textes justifiés (avec césure pour éviter les grands blancs) */
 main p,footer .ft p,.mrow li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 main p.sample,main p.empty,main p.art-src,main p.art-by,main p.art-sign,main #fmsg,.lpanel p{text-align:start}
+
+/* Bouton mode jour / nuit */
+.theme{display:grid;place-items:center;min-height:44px;min-width:44px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;transition:background .2s,transform .3s}
+.theme:hover{background:var(--sf)}.theme:active{transform:rotate(-30deg)}
+.theme svg{width:20px;height:20px}
+body,header.top,.card,.kbox,.search,.chip{transition:background-color .3s,color .3s,border-color .3s}
+@media(max-width:520px){.hdr{gap:8px}.brand img{width:54px;height:54px}.brand b{font-size:19px}}
