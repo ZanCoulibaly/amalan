@@ -1,12 +1,13 @@
 import { LANGUES, MISSIONS, NEWS, TILE, num } from '../data'
 import Icon from '../components/Icon'
 import HeroScene from '../components/HeroScene'
+import heroImg from '../assets/illus/hero-enfants.jpg'
 
 export default function Accueil() {
   return (
     <>
       <div className="hero-bg">
-        <HeroScene />
+        <HeroScene img={heroImg} pos="right center" size="auto 100%" />
         <div className="wrap">
           <span className="kick">Établissement public scientifique, technologique et culturel</span>
           <div className="hero-row">

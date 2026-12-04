@@ -214,11 +214,17 @@ footer{background:#061a0d;color:#e8efe9;padding:clamp(48px,6vw,80px) max(5vw,16p
 /* ===== Accueil : scène 3D animée ===== */
 .hero-3d{position:absolute;inset:0;z-index:0;perspective:1100px;perspective-origin:70% 50%;overflow:hidden;pointer-events:none;--mx:0;--my:0}
 .hero-photo{position:absolute;inset:-7%;transform-style:preserve-3d;transform:rotateY(calc(var(--mx) * 5deg)) rotateX(calc(var(--my) * -4deg)) translate3d(calc(var(--mx) * -18px),calc(var(--my) * -12px),0);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.hero-photo i{position:absolute;inset:0;background:url(./assets/illus/hero-enfants.jpg) right center/auto 100% no-repeat;animation:hero-drift 26s ease-in-out infinite alternate;will-change:transform}
+.hero-photo i{position:absolute;inset:0;background:var(--img) var(--pos)/var(--size) no-repeat;animation:hero-drift 26s ease-in-out infinite alternate;will-change:transform}
 @keyframes hero-drift{0%{transform:scale(1.02) translate3d(0,0,0)}50%{transform:scale(1.1) translate3d(-1.5%,-1%,0)}100%{transform:scale(1.06) translate3d(1%,-2%,0)}}
 .hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#061a0d 0%,#061a0d 30%,rgba(6,26,13,.55) 50%,rgba(6,26,13,.12) 75%,rgba(6,26,13,.25) 100%),linear-gradient(0deg,rgba(6,26,13,.55),transparent 35%)}
 .hero-glyphs{position:absolute;inset:0;z-index:1;transform-style:preserve-3d;transform:rotateY(calc(var(--mx) * 14deg)) rotateX(calc(var(--my) * -10deg));transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .hero-glyphs span{position:absolute;transform-style:preserve-3d}
 .hero-glyphs b{display:block;font:800 1em/1 "Inter Tight",Inter,sans-serif;color:transparent;-webkit-text-stroke:2px var(--c);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%);-webkit-background-clip:text;background-clip:text;animation:glyph-float var(--d,14s) ease-in-out var(--dl,0s) infinite;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35));will-change:transform}
 @keyframes glyph-float{0%{transform:translate3d(0,0,0) rotateY(0) rotateX(0)}25%{transform:translate3d(10px,-26px,40px) rotateY(90deg) rotateX(12deg)}50%{transform:translate3d(-6px,-44px,0) rotateY(180deg) rotateX(0)}75%{transform:translate3d(-12px,-20px,-40px) rotateY(270deg) rotateX(-12deg)}100%{transform:translate3d(0,0,0) rotateY(360deg) rotateX(0)}}
-@media(max-width:600px){.hero-photo i{background-position:center 20%;background-size:cover}.hero-shade{background:linear-gradient(0deg,rgba(6,26,13,.92) 30%,rgba(6,26,13,.45))}.hero-glyphs span:nth-child(n+7){display:none}}
+@media(max-width:600px){.hero-bg .hero-photo i{background-position:center 20%;background-size:cover}.hero-bg .hero-shade,.phead .hero-shade{background:linear-gradient(0deg,rgba(6,26,13,.92) 25%,rgba(6,26,13,.5))}.hero-glyphs span:nth-child(n+7){display:none}}
+
+/* En-têtes des pages intérieures et pages des langues */
+.phead::after{display:none}
+.phead .hero-shade{background:linear-gradient(90deg,rgba(6,26,13,.92) 0%,rgba(6,26,13,.78) 38%,rgba(6,26,13,.3) 75%,rgba(6,26,13,.2) 100%),linear-gradient(0deg,rgba(6,26,13,.6),transparent 50%)}
+.lhero{overflow:hidden}.lhero>.wrap{position:relative;z-index:2}
+.lhero .hero-glyphs b{filter:none}
