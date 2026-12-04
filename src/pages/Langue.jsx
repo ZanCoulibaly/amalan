@@ -1,4 +1,4 @@
-import { BG, FG, LANGUES, letters } from '../data'
+import { LANGUES, letters } from '../data'
 import HeroScene from '../components/HeroScene'
 
 const EXPRESSIONS = ['Bonjour', 'Merci', 'Bienvenue', 'Au revoir']
@@ -14,8 +14,8 @@ export default function Langue({ id, onWrite }) {
 
   return (
     <>
-      <div className="lhero" style={{ background: BG[i % 3], color: FG[i % 3] }}>
-        <HeroScene letters={[...ks, ...ks.map((c) => c.toUpperCase())]} color={FG[i % 3]} minX={55} shade={false} />
+      <div className="lhero">
+        <HeroScene letters={[...ks, ...ks.map((c) => c.toUpperCase())]} minX={55} shade={false} />
         <div className="wrap">
           <div>
             <div className="crumb"><a href="#accueil">Accueil</a> / <a href="#langues">Les 13 langues</a> / {l.nat}</div>
